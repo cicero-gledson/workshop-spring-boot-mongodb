@@ -1,11 +1,12 @@
 package com.gledson.cicero.workshopmongo.domain;
 
+import com.gledson.cicero.workshopmongo.dto.AuthorDTO;
+import com.gledson.cicero.workshopmongo.dto.UserDTO;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Document
@@ -18,17 +19,17 @@ public class Post implements Serializable {
     private Instant dataHora;
     private String title;
     private String body;
-    private User user;
+    private AuthorDTO author;
 
     public Post() {
     }
 
-    public Post(String id, Instant dataHora, String title, String body, User user) {
+    public Post(String id, Instant dataHora, String title, String body, AuthorDTO author) {
         this.id = id;
         this.dataHora = dataHora;
         this.title = title;
         this.body = body;
-        this.user = user;
+        this.author = author;
     }
 
     public String getId() {
@@ -63,12 +64,12 @@ public class Post implements Serializable {
         this.body = body;
     }
 
-    public User getUser() {
-        return user;
+    public AuthorDTO getAuthor() {
+        return author;
     }
 
-    public void setUser(User user) {
-        this.user = user;
+    public void setAuthor(AuthorDTO author) {
+        this.author = author;
     }
 
     @Override

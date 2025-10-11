@@ -2,6 +2,8 @@ package com.gledson.cicero.workshopmongo.config;
 
 import com.gledson.cicero.workshopmongo.domain.Post;
 import com.gledson.cicero.workshopmongo.domain.User;
+import com.gledson.cicero.workshopmongo.dto.AuthorDTO;
+import com.gledson.cicero.workshopmongo.dto.UserDTO;
 import com.gledson.cicero.workshopmongo.repository.PostRepository;
 import com.gledson.cicero.workshopmongo.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,15 +41,15 @@ public class Instantiation implements CommandLineRunner {
                 , LocalDateTime.parse( "27/12/2024 17:43", dateTimeFormatter)
                 .atZone(ZoneId.systemDefault()).toInstant()
                 , "Feliz aniversário!"
-                , "Seja muito feliz nesse dia epecial. Deu o abençoe", alex);
+                , "Seja muito feliz nesse dia epecial. Deu o abençoe", new AuthorDTO(alex));
 
         Post post2 = new Post(null, Instant.now(), "Como estão os estudos?"
-                , "E aí, Alex, como vão os estudos? Eu estou estudando Java agora", alex);
+                , "E aí, Alex, como vão os estudos? Eu estou estudando Java agora", new AuthorDTO(alex));
 
         Post post3 = new Post(null,
                 LocalDateTime.parse( "11/10/2025 17:43", dateTimeFormatter)
                 .atZone(ZoneId.systemDefault()).toInstant(), "Seu nome"
-                , "Bob, seu nome é Roberto?", bob);
+                , "Bob, seu nome é Roberto?", new AuthorDTO(bob));
 
         postRepository.saveAll(Arrays.asList(post1, post2, post3));
     }
