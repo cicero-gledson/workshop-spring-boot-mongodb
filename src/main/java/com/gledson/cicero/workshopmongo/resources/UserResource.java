@@ -1,6 +1,7 @@
 package com.gledson.cicero.workshopmongo.resources;
 
 import com.gledson.cicero.workshopmongo.domain.User;
+import com.gledson.cicero.workshopmongo.dto.UserDTO;
 import com.gledson.cicero.workshopmongo.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -20,9 +21,9 @@ public class UserResource {
     private UserService service;
 
     @RequestMapping(method = RequestMethod.GET) // mesma coisa de usar @GetMapping
-    public ResponseEntity<List<User>> findAll(){
-        List <User> list = service.findAll();
-        return ResponseEntity.ok().body(list);
+    public ResponseEntity<List<UserDTO>> findAll(){
+        List <UserDTO> listDTO = service.findAll().stream().map(x -> new UserDTO(x)).toList() ;
+        return ResponseEntity.ok().body(listDTO);
 
     }
 }
