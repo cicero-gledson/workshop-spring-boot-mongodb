@@ -1,5 +1,6 @@
 package com.gledson.cicero.workshopmongo.resources;
 
+import com.gledson.cicero.workshopmongo.domain.Post;
 import com.gledson.cicero.workshopmongo.domain.User;
 import com.gledson.cicero.workshopmongo.dto.UserDTO;
 import com.gledson.cicero.workshopmongo.services.UserService;
@@ -29,6 +30,12 @@ public class UserResource {
     public ResponseEntity<UserDTO> findById(@PathVariable String id){
         User obj = service.findById(id);
         return ResponseEntity.ok().body(new UserDTO(obj));
+    }
+
+    @RequestMapping(value = "/{id}/posts", method = RequestMethod.GET)
+    public ResponseEntity<List<Post>> findPosts(@PathVariable String id){
+        User obj = service.findById(id);
+        return ResponseEntity.ok().body(obj.getPosts());
     }
 
     @RequestMapping(value = "/{id}", method = RequestMethod.DELETE)
