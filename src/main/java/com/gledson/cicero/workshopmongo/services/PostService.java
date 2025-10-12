@@ -22,4 +22,8 @@ public class PostService {
         Optional<Post> optionalUser = repo.findById (id);
         return optionalUser.orElseThrow (() -> new ObjectNotFoundException("Objeto não encontrado."));
     }
+
+    public List<Post> findByTitle (String text){
+        return repo.findByTitleContainingIgnoreCase(text);
+    }
 }
