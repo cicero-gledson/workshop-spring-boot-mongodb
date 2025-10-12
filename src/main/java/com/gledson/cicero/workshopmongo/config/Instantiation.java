@@ -52,5 +52,14 @@ public class Instantiation implements CommandLineRunner {
                 , "Bob, seu nome é Roberto?", new AuthorDTO(bob));
 
         postRepository.saveAll(Arrays.asList(post1, post2, post3));
+
+        alex.getPosts().addAll(Arrays.asList(post1, post2));
+        userRepository.save(alex);
+
+        bob.getPosts().add(post3);
+        userRepository.save(bob);
+
+
+
     }
 }
